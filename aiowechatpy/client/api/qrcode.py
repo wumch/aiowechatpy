@@ -2,8 +2,6 @@
 
 from urllib.parse import quote
 
-import requests
-
 from aiowechatpy.client.api.base import BaseWeChatAPI
 
 
@@ -59,6 +57,7 @@ class WeChatQRCode(BaseWeChatAPI):
         >>>    res = client.qrcode.show('ticket data')
 
         """
+        import requests
         if isinstance(ticket, dict):
             ticket = ticket["ticket"]
         return requests.get(url="https://mp.weixin.qq.com/cgi-bin/showqrcode", params={"ticket": ticket})
