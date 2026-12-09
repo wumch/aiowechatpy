@@ -8,7 +8,6 @@ import time
 from urllib.parse import urlparse, urlencode
 
 import cryptography
-import requests
 from cryptography.hazmat.backends import default_backend
 from cryptography.x509 import load_pem_x509_certificate
 
@@ -81,6 +80,7 @@ class WeChatPay:
         sub_appid=None,
         skip_check_signature=False,
     ):
+        import requests
         self.appid = appid
         self.sub_appid = sub_appid
         self.apiv3_key = apiv3_key

@@ -3,7 +3,6 @@
 import inspect
 import logging
 
-import requests
 import xmltodict
 from xml.parsers.expat import ExpatError
 from optionaldict import optionaldict
@@ -88,6 +87,7 @@ class WeChatPay:
         sandbox=False,
         sub_appid=None,
     ):
+        import requests
         self.appid = appid
         self.sub_appid = sub_appid
         self.api_key = api_key
@@ -125,6 +125,7 @@ class WeChatPay:
         return xmltodict.parse(response.text)["xml"].get("sandbox_signkey")
 
     def _request(self, method, url_or_endpoint, **kwargs):
+        import requests
         if not url_or_endpoint.startswith(("http://", "https://")):
             api_base_url = kwargs.pop("api_base_url", self.API_BASE_URL)
             if self.sandbox:
